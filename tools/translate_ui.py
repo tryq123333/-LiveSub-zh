@@ -134,9 +134,8 @@ for folder in ("ui","overlay"):
   def convert(m):
    s=m.group(0)[1:-1]
    if "$" in s or s.startswith(("tab_","test_","chip_","slider_")): return m.group(0)
-   v=s
-   for en,zh in sorted(T.items(),key=lambda x:len(x[0]),reverse=True): v=v.replace(en,zh)
-   return '"'+v+'"' if v!=s else m.group(0)
+   # Exact literal lookup avoids corrupting product/model names such as LiveSub.
+   return '"'+T[s]+'"' if s in T else m.group(0)
   new=literal.sub(convert,old)
   if new!=old: f.write_text(new,encoding="utf-8"); changed.append(str(f.relative_to(Path(sys.argv[1]))))
 # Translate Android launcher name and foreground notification/channel labels.
