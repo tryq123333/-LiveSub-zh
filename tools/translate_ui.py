@@ -132,6 +132,24 @@ for folder in ("ui","overlay"):
    return '"'+v+'"' if v!=s else m.group(0)
   new=literal.sub(convert,old)
   if new!=old: f.write_text(new,encoding="utf-8"); changed.append(str(f.relative_to(Path(sys.argv[1]))))
+# Translate Android launcher name and foreground notification/channel labels.
+xml = Path(sys.argv[1])/"app/src/main/res/values/strings.xml"
+if xml.exists():
+    x = xml.read_text(encoding="utf-8")
+    replacements = {
+        "LiveAudio Translate":"LiveSub 简体中文",
+        "Live Audio Capture Active":"正在采集手机音频",
+        "Capturing and translating device internal audio":"正在采集并翻译设备内部音频",
+        "Audio Capture Service":"音频采集服务",
+        "Notifications for ongoing internal audio capture":"内部音频采集状态通知",
+        "Audio Translation Alerts":"音频翻译提醒",
+        "Alerts for translation and capture errors":"翻译与音频采集错误提醒",
+        "Live Subtitles":"实时字幕",
+        ">Stop<":">停止<",
+    }
+    for en, zh in replacements.items(): x = x.replace(en, zh)
+    xml.write_text(x, encoding="utf-8")
+    print("Translated Android app label and notification strings")
 print("Translated files:",len(changed))
 for f in changed: print(f)
 if not changed: raise SystemExit("No UI strings changed; build aborted.")
