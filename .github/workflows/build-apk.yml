@@ -1,0 +1,47 @@
+name: Build Chinese LiveSub APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download pinned upstream
+        run: |
+          curl -fL --retry 3 https://github.com/R-Dilipkumar/LiveSub-Offline-Translator/archive/0dc92cf65ef32591f7bd608cf2162961b477ad06.zip -o upstream.zip
+          unzip -q upstream.zip
+          mv LiveSub-Offline-Translator-0dc92cf65ef32591f7bd608cf2162961b477ad06 upstream
+      - name: Translate UI
+        run: python3 tools/translate_ui.py upstream
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.1.0" "ndk;27.2.12479018"
+      - name: Build and verify signed APK
+        working-directory: upstream
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          jarsigner -verify -verbose -certs app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../LiveSub-简体中文.apk
+          sha256sum ../LiveSub-简体中文.apk | tee ../SHA256.txt
+      - name: Publish APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zh-v1.3.1-${{ github.run_number }}
+          name: LiveSub 简体中文 v1.3.1-${{ github.run_number }}
+          body: |
+            基于官方 LiveSub v1.3.1 的简体中文界面构建。
+            APK 在发布前经过 jarsigner 签名验证。临时 CI 调试密钥意味着不同构建间升级可能需先卸载旧版。
+          files: |
+            LiveSub-简体中文.apk
+            SHA256.txt
