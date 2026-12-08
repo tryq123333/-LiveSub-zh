@@ -119,7 +119,7 @@ T={
 "Reset to defaults":"恢复默认设置","Shortest sentence":"最短句子长度",
 "  ·  your latency":"  ·  当前识别模式","Preferred latency":"识别速度偏好",
 "In use":"正在使用","ALL":"全部","and 15 more":"及另外 15 种",
-"99 languages":"99 种语言","more":"更多","languages":"种语言",
+"99 languages":"99 种语言",
 "Theme":"主题","history":"历史记录","No saved transcripts yet":"暂无已保存的字幕记录",
 "Use the subtitles button to float them over other apps":"点击字幕按钮，让字幕悬浮在其他应用上层"
 };
