@@ -114,7 +114,14 @@ T={
 "Tip: double-tap the subtitles to hide the controls. Drag the corner to resize.":"提示：双击字幕可隐藏控制项。拖动角落可调整窗口大小。",
 "Back to live subtitles":"返回实时字幕","No saved transcripts yet":"暂无已保存的字幕记录",
 "Start audio capture to record live translations":"开始采集音频即可记录实时翻译","Transcript":"字幕记录",
-"Start audio capture":"开始采集音频"
+"Start audio capture":"开始采集音频",
+"Speech recognition":"语音识别","Open subtitles when starting":"启动时打开字幕",
+"Reset to defaults":"恢复默认设置","Shortest sentence":"最短句子长度",
+"  ·  your latency":"  ·  当前识别模式","Preferred latency":"识别速度偏好",
+"In use":"正在使用","ALL":"全部","and 15 more":"及另外 15 种",
+"99 languages":"99 种语言","more":"更多","languages":"种语言",
+"Theme":"主题","history":"历史记录","No saved transcripts yet":"暂无已保存的字幕记录",
+"Use the subtitles button to float them over other apps":"点击字幕按钮，让字幕悬浮在其他应用上层"
 };
 
 literal=re.compile(r'"(?:\\.|[^"\\])*"')
