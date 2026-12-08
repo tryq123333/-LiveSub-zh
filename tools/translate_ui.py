@@ -156,6 +156,14 @@ if xml.exists():
     for en, zh in replacements.items(): x = x.replace(en, zh)
     xml.write_text(x, encoding="utf-8")
     print("Translated Android app label and notification strings")
+# Keep the upstream Robolectric app-label assertion aligned with the localized resource.
+test_file = Path(sys.argv[1])/"app/src/test/java/com/example/ExampleRobolectricTest.kt"
+if test_file.exists():
+    test_text = test_file.read_text(encoding="utf-8")
+    test_text = test_text.replace('assertEquals("LiveAudio Translate", appName)', 'assertEquals("LiveSub 简体中文", appName)')
+    test_file.write_text(test_text, encoding="utf-8")
+    print("Updated Robolectric app-name expectation")
+
 print("Translated files:",len(changed))
 for f in changed: print(f)
 if not changed: raise SystemExit("No UI strings changed; build aborted.")
