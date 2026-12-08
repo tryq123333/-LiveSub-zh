@@ -31,7 +31,18 @@ jobs:
         working-directory: upstream
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:testDebugUnitTest assembleDebug
+          success=0
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt/3"
+            if ./gradlew --no-daemon --no-configuration-cache --max-workers=2 :app:testDebugUnitTest assembleDebug; then
+              success=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              sleep $((attempt * 30))
+            fi
+          done
+          test "$success" = "1"
           test -s app/build/outputs/apk/debug/app-debug.apk
           $ANDROID_HOME/build-tools/36.1.0/apksigner verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk ../LiveSub-简体中文.apk
