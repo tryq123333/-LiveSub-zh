@@ -31,9 +31,9 @@ jobs:
         working-directory: upstream
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon :app:testDebugUnitTest assembleDebug
           test -s app/build/outputs/apk/debug/app-debug.apk
-          jarsigner -verify -verbose -certs app/build/outputs/apk/debug/app-debug.apk
+          $ANDROID_HOME/build-tools/36.1.0/apksigner verify --verbose --print-certs app/build/outputs/apk/debug/app-debug.apk
           cp app/build/outputs/apk/debug/app-debug.apk ../LiveSub-简体中文.apk
           sha256sum ../LiveSub-简体中文.apk | tee ../SHA256.txt
       - name: Publish APK
